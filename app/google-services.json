@@ -1,0 +1,69 @@
+{
+  "project_info": {
+    "project_number": "887455472863",
+    "firebase_url": "https://school-bus-tracker-app-sanjay-default-rtdb.firebaseio.com",
+    "project_id": "school-bus-tracker-app-sanjay",
+    "storage_bucket": "school-bus-tracker-app-sanjay.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:887455472863:android:6050374b94180d57811d6a",
+        "android_client_info": {
+          "package_name": "com.sbt.schoolbustracker"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "887455472863-ojnefqb00aqgrcogv3bf15s6m7m9caj7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEkH-UXhWPkP6C_RtgNlZI0ljDOlENoy0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "887455472863-ojnefqb00aqgrcogv3bf15s6m7m9caj7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:887455472863:android:76d9078ced166419811d6a",
+        "android_client_info": {
+          "package_name": "com.schoolbustracker.icc"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "887455472863-ojnefqb00aqgrcogv3bf15s6m7m9caj7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEkH-UXhWPkP6C_RtgNlZI0ljDOlENoy0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "887455472863-ojnefqb00aqgrcogv3bf15s6m7m9caj7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_department"
+    app:startDestination="@id/dept_dashboard">
+    <fragment android:id="@+id/dept_dashboard" android:name="com.schoolbustracker.icc.presentation.department.DashboardFragment" android:label="@string/nav_dashboard">
+    </fragment>
+    <fragment android:id="@+id/dept_students" android:name="com.schoolbustracker.icc.presentation.department.StudentsFragment" android:label="@string/nav_students">
+    </fragment>
+    <fragment android:id="@+id/student_detail" android:name="com.schoolbustracker.icc.presentation.department.StudentDetailFragment" android:label="@string/nav_students">
+        <argument android:name="uid" app:argType="string" />
+    </fragment>
+    <fragment android:id="@+id/assign_student" android:name="com.schoolbustracker.icc.presentation.department.AssignStudentFragment" android:label="@string/assign_student_title">
+        <argument android:name="uid" app:argType="string" />
+    </fragment>
+    <fragment android:id="@+id/dept_drivers" android:name="com.schoolbustracker.icc.presentation.department.DriversFragment" android:label="@string/nav_drivers">
+    </fragment>
+    <fragment android:id="@+id/driver_detail" android:name="com.schoolbustracker.icc.presentation.department.DriverDetailFragment" android:label="@string/nav_drivers">
+        <argument android:name="uid" app:argType="string" />
+    </fragment>
+    <fragment android:id="@+id/dept_buses" android:name="com.schoolbustracker.icc.presentation.department.BusesFragment" android:label="@string/nav_buses">
+    </fragment>
+    <fragment android:id="@+id/bus_detail" android:name="com.schoolbustracker.icc.presentation.department.BusDetailFragment" android:label="@string/nav_buses">
+        <argument android:name="busId" app:argType="string" />
+    </fragment>
+    <fragment android:id="@+id/bus_edit" android:name="com.schoolbustracker.icc.presentation.department.BusEditFragment" android:label="@string/edit_bus">
+        <argument android:name="busId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
+    <fragment android:id="@+id/dept_routes" android:name="com.schoolbustracker.icc.presentation.department.RoutesFragment" android:label="@string/nav_routes">
+    </fragment>
+    <fragment android:id="@+id/route_detail" android:name="com.schoolbustracker.icc.presentation.department.RouteDetailFragment" android:label="@string/nav_routes">
+        <argument android:name="routeId" app:argType="string" />
+    </fragment>
+    <fragment android:id="@+id/route_edit" android:name="com.schoolbustracker.icc.presentation.department.RouteEditFragment" android:label="@string/edit_route">
+        <argument android:name="routeId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
+    <fragment android:id="@+id/stop_picker" android:name="com.schoolbustracker.icc.presentation.department.StopPickerFragment" android:label="@string/add_stop">
+        <argument android:name="name" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
+    <fragment android:id="@+id/dept_live" android:name="com.schoolbustracker.icc.presentation.department.FleetMapFragment" android:label="@string/nav_live_tracking">
+        <argument android:name="focusBusId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
+    <fragment android:id="@+id/dept_more" android:name="com.schoolbustracker.icc.presentation.department.MoreFragment" android:label="@string/nav_more">
+    </fragment>
+    <fragment android:id="@+id/dept_pending" android:name="com.schoolbustracker.icc.presentation.department.PendingFragment" android:label="@string/nav_pending">
+    </fragment>
+    <fragment android:id="@+id/pending_detail" android:name="com.schoolbustracker.icc.presentation.department.PendingDetailFragment" android:label="@string/nav_pending">
+        <argument android:name="uid" app:argType="string" />
+    </fragment>
+    <fragment android:id="@+id/send_notification" android:name="com.schoolbustracker.icc.presentation.department.SendNotificationFragment" android:label="@string/nav_send_notification">
+    </fragment>
+    <fragment android:id="@+id/dept_sos" android:name="com.schoolbustracker.icc.presentation.department.SosFragment" android:label="@string/nav_sos">
+    </fragment>
+    <fragment android:id="@+id/sos_detail" android:name="com.schoolbustracker.icc.presentation.department.SosDetailFragment" android:label="@string/nav_sos">
+        <argument android:name="alertId" app:argType="string" />
+    </fragment>
+    <fragment android:id="@+id/trips" android:name="com.schoolbustracker.icc.presentation.trips.TripsFragment" android:label="@string/trips">
+        <argument android:name="mode" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="busId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="driverId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="title" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
+    <fragment android:id="@+id/trip_detail" android:name="com.schoolbustracker.icc.presentation.trips.TripDetailFragment" android:label="@string/trip_details">
+        <argument android:name="tripId" app:argType="string" />
+    </fragment>
+    <fragment android:id="@+id/notifications" android:name="com.schoolbustracker.icc.presentation.notifications.NotificationsFragment" android:label="@string/nav_notifications">
+    </fragment>
+    <fragment android:id="@+id/profile" android:name="com.schoolbustracker.icc.presentation.profile.ProfileFragment" android:label="@string/nav_profile">
+    </fragment>
+</navigation>

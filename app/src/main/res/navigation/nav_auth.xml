@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_auth"
+    app:startDestination="@id/loading">
+
+    <fragment
+        android:id="@+id/loading"
+        android:name="com.schoolbustracker.icc.presentation.auth.LoadingFragment" />
+    <fragment
+        android:id="@+id/login"
+        android:name="com.schoolbustracker.icc.presentation.auth.LoginFragment" />
+    <fragment
+        android:id="@+id/register"
+        android:name="com.schoolbustracker.icc.presentation.auth.RegisterFragment">
+        <argument
+            android:name="completeProfile"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </fragment>
+    <fragment
+        android:id="@+id/forgot"
+        android:name="com.schoolbustracker.icc.presentation.auth.ForgotPasswordFragment">
+        <argument
+            android:name="email"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/gate"
+        android:name="com.schoolbustracker.icc.presentation.pending.GateFragment" />
+</navigation>

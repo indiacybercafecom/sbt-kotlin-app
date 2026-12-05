@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/offline_banner"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_banner_offline"
+    android:drawablePadding="@dimen/space_sm"
+    android:gravity="center"
+    android:paddingHorizontal="@dimen/space_lg"
+    android:paddingVertical="@dimen/space_sm"
+    android:text="@string/offline_banner"
+    android:textAppearance="@style/TextAppearance.SBT.Caption"
+    android:textColor="@color/sbt_on_primary"
+    android:visibility="gone"
+    android:accessibilityLiveRegion="polite" />

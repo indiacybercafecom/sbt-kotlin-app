@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sbt_primary">@color/token_dark_text_primary</color>
+    <color name="sbt_on_primary">@color/token_primary</color>
+    <color name="sbt_canvas">@color/token_dark_canvas</color>
+    <color name="sbt_surface">@color/token_dark_surface</color>
+    <color name="sbt_surface_secondary">@color/token_dark_controls</color>
+    <color name="sbt_text_primary">@color/token_dark_text_primary</color>
+    <color name="sbt_text_secondary">@color/token_dark_text_secondary</color>
+    <color name="sbt_border">@color/token_dark_controls</color>
+    <color name="sbt_danger_container">#3A1514</color>
+    <color name="sbt_warning_container">#3A2010</color>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/dept_dashboard" android:icon="@drawable/ic_home" android:title="@string/nav_dashboard" />
+    <item android:id="@+id/dept_students" android:icon="@drawable/ic_group" android:title="@string/nav_students" />
+    <item android:id="@+id/dept_buses" android:icon="@drawable/ic_bus" android:title="@string/nav_buses" />
+    <item android:id="@+id/dept_live" android:icon="@drawable/ic_map" android:title="@string/nav_live" />
+    <item android:id="@+id/dept_more" android:icon="@drawable/ic_more" android:title="@string/nav_more" />
+</menu>

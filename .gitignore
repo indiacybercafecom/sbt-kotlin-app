@@ -1,0 +1,32 @@
+# Build output
+build/
+app/build/
+.gradle/
+.kotlin/
+captures/
+*.apk
+*.aab
+!release/**/*.apk
+!release/**/*.aab
+*.ap_
+*.dex
+*.class
+
+# Local configuration and secrets (never commit)
+local.properties
+keystore.properties
+keystore/
+*.jks
+*.keystore
+*.p12
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+.externalNativeBuild/
+.cxx/
+
+# Logs / temp
+*.log
+*.tmp

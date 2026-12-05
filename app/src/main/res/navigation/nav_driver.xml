@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_driver"
+    app:startDestination="@id/driver_home">
+    <fragment android:id="@+id/driver_home" android:name="com.schoolbustracker.icc.presentation.driver.DriverHomeFragment" android:label="@string/nav_home">
+    </fragment>
+    <fragment android:id="@+id/driver_trip" android:name="com.schoolbustracker.icc.presentation.driver.ActiveTripFragment" android:label="@string/nav_trip">
+    </fragment>
+    <fragment android:id="@+id/trips" android:name="com.schoolbustracker.icc.presentation.trips.TripsFragment" android:label="@string/trips">
+        <argument android:name="mode" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="busId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="driverId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="title" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
+    <fragment android:id="@+id/trip_detail" android:name="com.schoolbustracker.icc.presentation.trips.TripDetailFragment" android:label="@string/trip_details">
+        <argument android:name="tripId" app:argType="string" />
+    </fragment>
+    <fragment android:id="@+id/notifications" android:name="com.schoolbustracker.icc.presentation.notifications.NotificationsFragment" android:label="@string/nav_notifications">
+    </fragment>
+    <fragment android:id="@+id/profile" android:name="com.schoolbustracker.icc.presentation.profile.ProfileFragment" android:label="@string/nav_profile">
+    </fragment>
+</navigation>

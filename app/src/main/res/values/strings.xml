@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">SBT</string>
+    <string name="app_logo">SBT logo</string>
+    <string name="admin_website_url" translatable="false">https://school-bus-tracker-app-sanjay.web.app</string>
+    <string name="dash" translatable="false">—</string>
+
+    <!-- Common -->
+    <string name="loading">Loading</string>
+    <string name="retry">Retry</string>
+    <string name="try_again">Try again</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="close">Close</string>
+    <string name="confirm">Confirm</string>
+    <string name="search">Search</string>
+    <string name="none">None</string>
+    <string name="not_assigned">Not assigned</string>
+    <string name="unknown">Unknown</string>
+    <string name="offline_banner">You\'re offline. Showing saved data; changes sync when you reconnect.</string>
+    <string name="state_error_title">Something went wrong</string>
+    <string name="saved">Saved</string>
+    <string name="call">Call</string>
+    <string name="all">All</string>
+    <string name="filter">Filter</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="any_date">Any date</string>
+    <string name="any_bus">Any bus</string>
+    <string name="any_driver">Any driver</string>
+    <string name="action_requires_online">Connect to the internet to do this.</string>
+
+    <!-- Login / register -->
+    <string name="login_title">Welcome to SBT</string>
+    <string name="login_subtitle">Sign in to track and manage school and college buses.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="login">Log in</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="no_account">New to SBT?</string>
+    <string name="create_account">Create account</string>
+    <string name="register_title">Create account</string>
+    <string name="register_intro">Request access to your school or college. Your department or the SBT admin assigns your role after reviewing your request.</string>
+    <string name="complete_profile_title">Complete your profile</string>
+    <string name="complete_profile_intro">Tell us a few details so your department can review your access request.</string>
+    <string name="full_name">Full name</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="password_helper">At least 8 characters with letters and numbers</string>
+    <string name="mobile_number">Mobile number</string>
+    <string name="institution">School or college</string>
+    <string name="institution_helper">Choose the institution you belong to</string>
+    <string name="institution_not_listed">My institution is not listed</string>
+    <string name="institution_other">Institution name</string>
+    <string name="loading_institutions">Loading institutions…</string>
+    <string name="institutions_unavailable">Couldn\'t load the list. You can type your institution name instead.</string>
+    <string name="student_or_employee_id">Student or employee ID (optional)</string>
+    <string name="address_optional">Address (optional)</string>
+    <string name="accept_terms">I agree to the SBT terms of use and privacy policy</string>
+    <string name="submit_registration">Submit request</string>
+    <string name="forgot_password_title">Reset password</string>
+    <string name="forgot_password_intro">Enter your account email and we\'ll send you a link to reset your password.</string>
+    <string name="send_reset_link">Send reset link</string>
+    <string name="reset_sent">Reset link sent. Check your inbox and spam folder.</string>
+    <string name="resend_link">Resend link</string>
+
+    <!-- Validation and errors -->
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_password_required">Enter your password</string>
+    <string name="error_password_mismatch">Passwords don\'t match</string>
+    <string name="error_name">Enter your full name</string>
+    <string name="error_phone">Enter a valid mobile number</string>
+    <string name="error_institution">Choose your school or college</string>
+    <string name="error_institution_name">Enter your institution\'s name</string>
+    <string name="error_terms">Please accept the terms to continue</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_network">No internet connection. Check your network and try again.</string>
+    <string name="error_too_many_requests">Too many attempts. Please wait a moment and try again.</string>
+    <string name="error_email_in_use">An account with this email already exists. Log in instead.</string>
+    <string name="error_weak_password">Choose a stronger password.</string>
+    <string name="error_user_disabled">This account has been disabled. Contact the SBT admin.</string>
+    <string name="error_invalid_credentials">Incorrect email or password.</string>
+    <string name="error_google_cancelled">Google sign-in was cancelled.</string>
+    <string name="error_google_no_account">No Google account is available on this device.</string>
+    <string name="error_google_unexpected">Google sign-in returned an unexpected result.</string>
+    <string name="error_permission">You don\'t have permission to do this.</string>
+    <string name="error_not_found">This record no longer exists.</string>
+    <string name="error_precondition">This action can\'t be done right now.</string>
+    <string name="error_server">The server couldn\'t complete this request. Please try again.</string>
+    <string name="error_function_missing">This service isn\'t available yet. Contact the SBT admin.</string>
+    <string name="error_required">Required</string>
+    <string name="error_capacity">Enter a capacity between 1 and 120</string>
+    <string name="error_registration">Use 4–20 letters, numbers, spaces or dashes</string>
+    <string name="error_registration_taken">Another bus already uses this registration number</string>
+    <string name="error_bus_number">Enter a bus name or number</string>
+    <string name="error_stop_name">Enter a stop name</string>
+    <string name="error_stop_location">Tap the map to place the stop</string>
+    <string name="error_notification">Enter a title (3–120 characters) and message (3–1000 characters)</string>
+    <string name="error_audience">Choose at least one audience</string>
+    <string name="error_choose_bus">Choose a bus</string>
+
+    <!-- Gate -->
+    <string name="pending_title">Registration submitted</string>
+    <string name="pending_message">Waiting for department or admin assignment. You\'ll get access as soon as your request is approved.</string>
+    <string name="pending_details">Name: %1$s\nEmail: %2$s\nRequested institution: %3$s</string>
+    <string name="not_selected">Not selected</string>
+    <string name="check_status">Check status</string>
+    <string name="checking_status">Checking your access…</string>
+    <string name="change_institution">Change institution</string>
+    <string name="choose_institution">Choose your institution</string>
+    <string name="no_institutions">No institutions are available right now.</string>
+    <string name="request_sent">Request updated</string>
+    <string name="restricted_title">Access restricted</string>
+    <string name="restricted_suspended">Your account is suspended. Contact your department or the SBT admin.</string>
+    <string name="restricted_inactive">Your account is inactive. Contact your department to reactivate it.</string>
+    <string name="restricted_rejected">Your access request was not approved. You can request another institution.</string>
+    <string name="restricted_institution_inactive">Your institution has been deactivated. Contact the SBT admin.</string>
+    <string name="restricted_institution_missing">Your account isn\'t assigned to an active institution. Contact your department or the SBT admin.</string>
+    <string name="restricted_disabled">This account has been disabled or removed.</string>
+    <string name="check_again">Check again</string>
+    <string name="request_other_institution">Request another institution</string>
+    <string name="use_website_title">Please use the SBT Admin Website</string>
+    <string name="use_website_message">Main Admin accounts manage the platform on the SBT Admin Website. The Android app is for departments, drivers and students.</string>
+    <string name="open_admin_website">Open the admin website</string>
+
+    <!-- Notification channels -->
+    <string name="channel_trips">Trips</string>
+    <string name="channel_trips_desc">Trip started, completed and bus updates</string>
+    <string name="channel_alerts">Alerts and SOS</string>
+    <string name="channel_alerts_desc">Emergency and SOS alerts</string>
+    <string name="channel_announcements">Announcements</string>
+    <string name="channel_announcements_desc">Announcements from your institution</string>
+    <string name="channel_general">General</string>
+    <string name="channel_general_desc">Other SBT notifications</string>
+    <string name="channel_tracking">Trip tracking</string>
+    <string name="channel_tracking_desc">Shown while your bus location is being shared</string>
+    <string name="tracking_notification_title">Trip in progress · %1$s</string>
+    <string name="tracking_notification_text">Sharing bus location with your institution</string>
+
+    <!-- Maps -->
+    <string name="map_content_description">Map</string>
+    <string name="map_loading">Loading map…</string>
+    <string name="map_error">The map couldn\'t be shown.</string>
+    <string name="map_no_key">The map isn\'t configured. Ask the SBT admin to set the Maps API key.</string>
+    <string name="map_no_play_services">Google Play services is needed to show the map.</string>
+    <string name="map_slow">The map is taking longer than usual. Check your connection.</string>
+    <string name="recenter">Recenter map</string>
+    <string name="no_location_yet">No location yet</string>
+    <string name="updated_x">Updated %1$s</string>
+    <string name="stale_updated_x">Not live · last update %1$s</string>
+    <string name="estimate_unavailable">Estimate unavailable</string>
+    <string name="estimate_unavailable_reason">Estimate unavailable · %1$s</string>
+    <string name="eta_distance">%1$s away · about %2$d min</string>
+    <string name="distance_only">%1$s away · ETA unavailable (no reliable speed)</string>
+    <string name="speed_x">%1$s km/h</string>
+
+    <!-- Trips -->
+    <string name="trip_active">Active</string>
+    <string name="trip_completed">Completed</string>
+    <string name="trip_cancelled">Cancelled</string>
+    <string name="trip_scheduled">Scheduled</string>
+    <string name="trip_unknown">Unknown</string>
+    <string name="trips">Trips</string>
+    <string name="trip_history">Trip history</string>
+    <string name="trip_details">Trip details</string>
+    <string name="no_trips">No trips yet</string>
+    <string name="no_trips_filter">No trips match these filters</string>
+    <string name="trip_type">Trip type</string>
+    <string name="trip_pickup">Pickup (to campus)</string>
+    <string name="trip_drop">Drop (from campus)</string>
+    <string name="trip_other">Other</string>
+    <string name="started">Started</string>
+    <string name="ended">Ended</string>
+    <string name="duration">Duration</string>
+    <string name="distance">Distance</string>
+    <string name="trip_path_unavailable">No recorded path for this trip.</string>
+    <string name="trips_count">%1$d trips</string>
+
+    <!-- Labels -->
+    <string name="label_bus">Bus</string>
+    <string name="label_route">Route</string>
+    <string name="label_driver">Driver</string>
+    <string name="label_driver_phone">Driver phone</string>
+    <string name="label_registration">Registration number</string>
+    <string name="label_bus_number">Bus name / number</string>
+    <string name="label_capacity">Capacity</string>
+    <string name="label_vehicle_model">Vehicle model (optional)</string>
+    <string name="label_status">Status</string>
+    <string name="label_phone">Phone</string>
+    <string name="label_email">Email</string>
+    <string name="label_role">Role</string>
+    <string name="label_institution">Institution</string>
+    <string name="label_student_id">Student / employee ID</string>
+    <string name="label_address">Address</string>
+    <string name="label_pickup">Pickup stop</string>
+    <string name="label_drop">Drop stop</string>
+    <string name="label_assignment">Assignment</string>
+    <string name="label_last_location">Last location</string>
+    <string name="label_speed">Speed</string>
+    <string name="label_current_trip">Current trip</string>
+    <string name="label_stops">Stops</string>
+    <string name="label_requested">Requested</string>
+    <string name="label_requested_institution">Requested institution</string>
+    <string name="label_message">Message</string>
+    <string name="label_raised">Raised</string>
+    <string name="label_location">Location</string>
+    <string name="label_resolution">Resolution note</string>
+    <string name="label_live_status">Live status</string>
+    <string name="label_online">Online</string>
+    <string name="label_offline">Offline</string>
+    <string name="label_on_trip">On trip</string>
+    <string name="label_last_sync">Last sync</string>
+    <string name="label_today">Today</string>
+    <string name="label_accuracy">GPS accuracy</string>
+    <string name="label_type">Type</string>
+    <string name="label_eta">Distance and ETA</string>
+
+    <string name="status_active">Active</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="status_maintenance">Maintenance</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_students">Students</string>
+    <string name="nav_drivers">Drivers</string>
+    <string name="nav_buses">Buses</string>
+    <string name="nav_routes">Routes</string>
+    <string name="nav_live">Live</string>
+    <string name="nav_live_tracking">Live tracking</string>
+    <string name="nav_trips">Trips</string>
+    <string name="nav_more">More</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_trip">Trip</string>
+    <string name="nav_history">History</string>
+    <string name="nav_live_bus">Live bus</string>
+    <string name="nav_pending">Pending requests</string>
+    <string name="nav_send_notification">Send notification</string>
+    <string name="nav_sos">SOS alerts</string>
+
+    <!-- Profile -->
+    <string name="edit_profile">Edit profile</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="logout">Log out</string>
+    <string name="logout_confirm">Log out of SBT on this device?</string>
+    <string name="logout_active_trip">You have a trip in progress. End the trip before logging out so your bus isn\'t left showing as active.</string>
+    <string name="go_to_trip">Go to trip</string>
+    <string name="profile_updated">Profile updated</string>
+    <string name="version_x">SBT %1$s</string>
+    <string name="profile_read_only_note">Your role, institution and assignments are managed by your department.</string>
+
+    <!-- Notifications -->
+    <string name="no_notifications">No notifications yet</string>
+    <string name="no_notifications_message">Trip updates and announcements from your institution appear here.</string>
+    <string name="notifications_partial">Some notifications couldn\'t be loaded.</string>
+    <string name="notifications_cached">Showing saved notifications.</string>
+    <string name="enable_notifications">Turn on notifications to get trip and SOS alerts.</string>
+
+    <!-- Department dashboard -->
+    <string name="stat_students">Students</string>
+    <string name="stat_drivers">Drivers</string>
+    <string name="stat_buses">Buses</string>
+    <string name="stat_routes">Routes</string>
+    <string name="stat_active_trips">Active trips</string>
+    <string name="stat_buses_online">Buses online</string>
+    <string name="stat_pending">Pending requests</string>
+    <string name="stat_sos">Active SOS</string>
+    <string name="recent_activity">Recent activity</string>
+    <string name="no_recent_activity">No recent trips or alerts.</string>
+    <string name="sos_attention">%1$d SOS alert(s) need attention</string>
+    <string name="activity_trip_started">%1$s started a trip</string>
+    <string name="activity_trip_completed">%1$s completed a trip</string>
+    <string name="activity_sos">SOS from %1$s</string>
+    <string name="partial_data">Some figures couldn\'t be loaded: %1$s</string>
+
+    <!-- Students -->
+    <string name="no_students">No students yet</string>
+    <string name="no_students_message">Students join by registering in the app. Approve their requests under Pending requests.</string>
+    <string name="add_student">Add student</string>
+    <string name="add_driver">Add driver</string>
+    <string name="filter_assigned">Assigned</string>
+    <string name="filter_unassigned">Unassigned</string>
+    <string name="filter_inactive">Inactive</string>
+    <string name="search_students_hint">Search name, email, phone or ID</string>
+    <string name="assign_bus_route">Assign bus and stops</string>
+    <string name="change_assignment">Change assignment</string>
+    <string name="clear_assignment">Remove assignment</string>
+    <string name="clear_assignment_confirm">Remove %1$s\'s bus and stop assignment?</string>
+    <string name="assignment_saved">Assignment saved</string>
+    <string name="assignment_cleared">Assignment removed</string>
+    <string name="activate">Activate access</string>
+    <string name="deactivate">Deactivate access</string>
+    <string name="deactivate_confirm">Deactivate %1$s? They will lose access to SBT until reactivated.</string>
+    <string name="activate_confirm">Reactivate access for %1$s?</string>
+    <string name="status_updated">Status updated</string>
+    <string name="suspended_note">This account is suspended by the SBT admin. Only the admin can lift a suspension.</string>
+    <string name="member_read_only_note">Name and phone are managed by the member.</string>
+    <string name="assign_student_title">Assign student</string>
+    <string name="choose_bus">Bus</string>
+    <string name="choose_route">Route</string>
+    <string name="choose_pickup">Pickup stop</string>
+    <string name="choose_drop">Drop stop (optional)</string>
+    <string name="bus_has_no_route">This bus has no route yet. Assign a route to the bus first to choose stops.</string>
+    <string name="no_buses_for_assignment">Add a bus first under Buses.</string>
+
+    <!-- Drivers -->
+    <string name="no_drivers">No drivers yet</string>
+    <string name="no_drivers_message">Drivers join by registering in the app. Approve their requests under Pending requests.</string>
+    <string name="assign_to_bus">Assign to bus</string>
+    <string name="unassign_bus">Remove from bus</string>
+    <string name="unassign_bus_confirm">Remove %1$s from %2$s?</string>
+    <string name="driver_assigned">Driver assigned</string>
+    <string name="driver_unassigned">Driver removed from bus</string>
+    <string name="no_buses">No buses yet</string>
+    <string name="no_buses_message">Add your institution\'s buses to assign drivers and routes.</string>
+    <string name="driver_moves_bus">%1$s is currently on %2$s and will be moved.</string>
+    <string name="view_trips">View trips</string>
+    <string name="view_on_map">View live location</string>
+
+    <!-- Buses -->
+    <string name="add_bus">Add bus</string>
+    <string name="edit_bus">Edit bus</string>
+    <string name="bus_saved">Bus saved</string>
+    <string name="delete_bus">Delete bus</string>
+    <string name="delete_bus_confirm">Delete %1$s? Its driver and route links are removed. Trip history is kept.</string>
+    <string name="bus_deleted">Bus deleted</string>
+    <string name="assign_driver">Assign driver</string>
+    <string name="assign_route">Assign route</string>
+    <string name="change_status">Change status</string>
+    <string name="remove_driver">No driver</string>
+    <string name="remove_route">No route</string>
+    <string name="bus_active_trip_block">This bus has an active trip. End it before deleting the bus.</string>
+    <string name="search_buses_hint">Search number, registration or driver</string>
+    <string name="no_drivers_to_assign">No active drivers. Approve driver requests first.</string>
+    <string name="no_routes_to_assign">No routes yet. Create a route first.</string>
+    <string name="route_assigned">Route assigned</string>
+    <string name="current_location">Current location</string>
+
+    <!-- Routes -->
+    <string name="add_route">Add route</string>
+    <string name="edit_route">Edit route</string>
+    <string name="route_name">Route name</string>
+    <string name="route_saved">Route saved</string>
+    <string name="delete_route">Delete route</string>
+    <string name="delete_route_confirm">Delete %1$s? Buses using it will have no route.</string>
+    <string name="route_deleted">Route deleted</string>
+    <string name="no_routes">No routes yet</string>
+    <string name="no_routes_message">Create routes with stops, then assign them to buses.</string>
+    <string name="add_stop">Add stop</string>
+    <string name="edit_stop">Edit stop</string>
+    <string name="delete_stop">Delete stop</string>
+    <string name="move_up">Move up</string>
+    <string name="reorder_stop">Reorder stop</string>
+    <string name="stop_name">Stop name</string>
+    <string name="stop_picker_hint">Tap the map to place the stop</string>
+    <string name="use_this_location">Use this location</string>
+    <string name="stops_count">%1$d stops</string>
+    <string name="no_stops">No stops yet. Add at least two.</string>
+    <string name="discard_changes">Discard changes?</string>
+    <string name="discard">Discard</string>
+    <string name="assign_to_bus_route">Assign to a bus</string>
+    <string name="route_in_use">Used by %1$s</string>
+    <string name="my_location">My location</string>
+
+    <!-- Live fleet -->
+    <string name="no_live_buses">No bus is sharing its location right now.</string>
+    <string name="buses_live_count">%1$d of %2$d buses live</string>
+
+    <!-- Pending -->
+    <string name="no_pending">No pending requests</string>
+    <string name="no_pending_message">New registrations for your institution appear here.</string>
+    <string name="approve_driver">Approve as driver</string>
+    <string name="approve_student">Approve as student</string>
+    <string name="reject">Reject</string>
+    <string name="approve_confirm">Approve %1$s as %2$s?</string>
+    <string name="reject_confirm">Reject %1$s\'s request? They won\'t get access to your institution.</string>
+    <string name="approved_msg">Request approved</string>
+    <string name="rejected_msg">Request rejected</string>
+    <string name="role_driver">Driver</string>
+    <string name="role_student">Student</string>
+
+    <!-- Send notification -->
+    <string name="notification_title">Title</string>
+    <string name="notification_message">Message</string>
+    <string name="notification_type">Type</string>
+    <string name="type_announcement">Announcement</string>
+    <string name="type_alert">Alert</string>
+    <string name="type_general">General</string>
+    <string name="audience">Send to</string>
+    <string name="audience_students">Students</string>
+    <string name="audience_drivers">Drivers</string>
+    <string name="audience_bus">Only people on this bus (optional)</string>
+    <string name="all_buses">All buses</string>
+    <string name="send">Send</string>
+    <string name="send_confirm">Send this notification to your institution?</string>
+    <string name="sent_to_x">Sent to %1$d people</string>
+    <string name="send_templates">Quick templates</string>
+    <string name="tpl_delay">Delay</string>
+    <string name="tpl_route_change">Route change</string>
+    <string name="tpl_approaching">Approaching stop</string>
+    <string name="tpl_delay_title">Bus delayed</string>
+    <string name="tpl_delay_msg">The bus is running late today. We\'ll update you when it\'s on its way.</string>
+    <string name="tpl_route_title">Route change</string>
+    <string name="tpl_route_msg">There\'s a change to today\'s bus route. Please check your pickup stop.</string>
+    <string name="tpl_approaching_title">Bus approaching</string>
+    <string name="tpl_approaching_msg">The bus is approaching your pickup stop. Please be ready.</string>
+
+    <!-- SOS -->
+    <string name="sos">SOS</string>
+    <string name="sos_button">SOS emergency</string>
+    <string name="sos_confirm_title">Send SOS alert?</string>
+    <string name="sos_confirm_message">Your department and the SBT admin will be alerted with your bus and last known location.</string>
+    <string name="sos_message_hint">What\'s happening? (optional)</string>
+    <string name="sos_send">Send SOS</string>
+    <string name="sos_sending">Sending SOS…</string>
+    <string name="sos_sent">SOS sent. Your department has been alerted.</string>
+    <string name="sos_queued">SOS saved and will be sent as soon as you\'re back online.</string>
+    <string name="sos_failed">SOS couldn\'t be sent: %1$s</string>
+    <string name="no_sos">No SOS alerts</string>
+    <string name="no_sos_message">Alerts raised by your drivers appear here.</string>
+    <string name="acknowledge">Acknowledge</string>
+    <string name="resolve">Resolve</string>
+    <string name="resolve_note_hint">How was it resolved?</string>
+    <string name="sos_acknowledged">Alert acknowledged</string>
+    <string name="sos_resolved">Alert resolved</string>
+    <string name="sos_status_active">Active</string>
+    <string name="filter_open">Open</string>
+    <string name="filter_resolved">Resolved</string>
+    <string name="open_in_maps">Open in Maps</string>
+
+    <!-- Driver -->
+    <string name="hello_x">Hello, %1$s</string>
+    <string name="start_trip">Start trip</string>
+    <string name="resume_trip">Resume trip</string>
+    <string name="end_trip">End trip</string>
+    <string name="end_trip_confirm_title">End this trip?</string>
+    <string name="end_trip_confirm_message">Location sharing stops and the trip is marked completed for your department and students.</string>
+    <string name="trip_started">Trip started</string>
+    <string name="trip_resumed">Trip resumed</string>
+    <string name="trip_ended">Trip completed · %1$s</string>
+    <string name="trip_end_queued">Trip ended offline · %1$s. It will sync when you reconnect.</string>
+    <string name="no_bus_assigned">No bus assigned</string>
+    <string name="no_bus_assigned_message">Your department hasn\'t assigned you a bus yet. You can start trips once a bus and route are assigned.</string>
+    <string name="no_route_assigned">Your bus has no route assigned. Ask your department to assign one.</string>
+    <string name="bus_inactive_block">Your bus is marked %1$s. Ask your department to activate it.</string>
+    <string name="duplicate_trip_block">Another trip is already active on this bus (%1$s).</string>
+    <string name="no_institution_block">Your account isn\'t linked to an institution.</string>
+    <string name="live_permission_missing">Live location isn\'t enabled for this bus yet. Ask your department to re-save your bus assignment, then try again.</string>
+    <string name="status_idle">Ready</string>
+    <string name="status_on_trip">On trip</string>
+    <string name="today_trips">%1$d trip(s) today · %2$d completed</string>
+    <string name="today_no_trips">No trips today</string>
+    <string name="no_active_trip">No active trip</string>
+    <string name="no_active_trip_message">Start a trip from Home to share your bus location.</string>
+    <string name="trip_elapsed">%1$s · %2$s</string>
+    <string name="location_disclosure_title">Location while driving</string>
+    <string name="location_disclosure_message">SBT shares your bus location with your institution only during an active trip, including when the app is in the background or the screen is off. Sharing stops when you end the trip.</string>
+    <string name="location_disclosure_continue">Continue</string>
+    <string name="location_permission_denied">Location permission is needed to share your bus location. You can allow it in Settings.</string>
+    <string name="background_location_title">Allow location all the time?</string>
+    <string name="background_location_message">For uninterrupted tracking when the screen is locked, choose \"Allow all the time\" in Settings. Without it, SBT still tracks while the trip notification is showing.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="not_now">Not now</string>
+    <string name="location_services_off">Location services are off. Turn on location to start the trip.</string>
+    <string name="notifications_needed">Allow notifications so the trip tracking notification can be shown.</string>
+    <string name="trip_choose_type">Which trip are you starting?</string>
+    <string name="tracking_not_running">Tracking is not running. Tap Resume trip to continue sharing location.</string>
+
+    <string name="upload_idle">Not tracking</string>
+    <string name="upload_waiting">Waiting for GPS…</string>
+    <string name="upload_uploading">Uploading location…</string>
+    <string name="upload_live">Live · location is being shared</string>
+    <string name="upload_poor_gps">Weak GPS signal (±%1$s m) · waiting for a better fix</string>
+    <string name="upload_poor_gps_plain">Weak GPS signal · waiting for a better fix</string>
+    <string name="upload_unavailable">Location temporarily unavailable</string>
+    <string name="upload_offline">Offline · updates will send when the connection returns</string>
+    <string name="upload_denied">Upload blocked by the server. Ask your department to re-save your bus assignment.</string>
+    <string name="upload_permission">Location permission missing</string>
+    <string name="upload_stopped">Tracking stopped</string>
+    <string name="last_upload_x">Last upload %1$s</string>
+
+    <!-- Student -->
+    <string name="no_bus_student">No bus assigned yet</string>
+    <string name="no_bus_student_message">Your department will assign your bus and pickup stop. You\'ll see it here as soon as it\'s set.</string>
+    <string name="open_live_map">Open live map</string>
+    <string name="no_active_trip_student">The bus isn\'t on a trip right now.</string>
+    <string name="bus_offline_student">Your bus isn\'t sharing its location right now.</string>
+    <string name="saved_data_note">Showing saved details from %1$s</string>
+</resources>

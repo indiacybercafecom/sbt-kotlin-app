@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.SBT" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sbt_primary</item>
+        <item name="colorOnPrimary">@color/sbt_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sbt_surface_secondary</item>
+        <item name="colorOnPrimaryContainer">@color/sbt_text_primary</item>
+        <item name="colorPrimaryInverse">@color/sbt_on_primary</item>
+        <item name="colorSecondary">@color/sbt_primary</item>
+        <item name="colorOnSecondary">@color/sbt_on_primary</item>
+        <item name="colorSecondaryContainer">@color/sbt_surface_secondary</item>
+        <item name="colorOnSecondaryContainer">@color/sbt_text_primary</item>
+        <item name="colorTertiary">@color/sbt_info</item>
+        <item name="colorOnTertiary">@color/sbt_on_status</item>
+        <item name="colorTertiaryContainer">@color/sbt_surface_secondary</item>
+        <item name="colorOnTertiaryContainer">@color/sbt_text_primary</item>
+        <item name="android:colorBackground">@color/sbt_canvas</item>
+        <item name="colorOnBackground">@color/sbt_text_primary</item>
+        <item name="colorSurface">@color/sbt_surface</item>
+        <item name="colorOnSurface">@color/sbt_text_primary</item>
+        <item name="colorSurfaceVariant">@color/sbt_surface_secondary</item>
+        <item name="colorOnSurfaceVariant">@color/sbt_text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/sbt_surface</item>
+        <item name="colorSurfaceContainerLow">@color/sbt_surface</item>
+        <item name="colorSurfaceContainer">@color/sbt_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/sbt_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/sbt_surface_secondary</item>
+        <item name="colorSurfaceInverse">@color/sbt_primary</item>
+        <item name="colorOnSurfaceInverse">@color/sbt_on_primary</item>
+        <item name="colorOutline">@color/sbt_border</item>
+        <item name="colorOutlineVariant">@color/sbt_border</item>
+        <item name="colorError">@color/sbt_danger</item>
+        <item name="colorOnError">@color/sbt_on_status</item>
+        <item name="colorErrorContainer">@color/sbt_danger_container</item>
+        <item name="colorOnErrorContainer">@color/sbt_danger</item>
+        <item name="elevationOverlayEnabled">false</item>
+
+        <item name="android:statusBarColor">@color/sbt_canvas</item>
+        <item name="android:navigationBarColor">@color/sbt_canvas</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
+
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.SBT.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.SBT.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.SBT.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.SBT.ExtraLarge</item>
+
+        <item name="materialButtonStyle">@style/Widget.SBT.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.SBT.Button.Secondary</item>
+        <item name="borderlessButtonStyle">@style/Widget.SBT.Button.Text</item>
+        <item name="materialCardViewStyle">@style/Widget.SBT.Card</item>
+        <item name="textInputStyle">@style/Widget.SBT.TextInputLayout</item>
+        <item name="toolbarStyle">@style/Widget.SBT.Toolbar</item>
+        <item name="bottomNavigationStyle">@style/Widget.SBT.BottomNavigation</item>
+        <item name="chipStyle">@style/Widget.SBT.Chip</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.SBT.ExtendedFab</item>
+        <item name="floatingActionButtonStyle">@style/Widget.SBT.Fab</item>
+        <item name="snackbarStyle">@style/Widget.SBT.Snackbar</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SBT.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.SBT.BottomSheet</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.SBT.LinearProgress</item>
+        <item name="circularProgressIndicatorStyle">@style/Widget.SBT.CircularProgress</item>
+
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.SBT.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.SBT.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.SBT.Title</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.SBT.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.SBT.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.SBT.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.SBT.Button</item>
+    </style>
+
+    <style name="Theme.SBT.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/sbt_canvas</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
+        <item name="postSplashScreenTheme">@style/Theme.SBT</item>
+    </style>
+
+    <!-- Shapes (PRD §16.4) -->
+    <style name="ShapeAppearance.SBT.Small" parent="ShapeAppearance.Material3.Corner.Small">
+        <item name="cornerSize">@dimen/radius_sm</item>
+    </style>
+    <style name="ShapeAppearance.SBT.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerSize">@dimen/radius_lg</item>
+    </style>
+    <style name="ShapeAppearance.SBT.Large" parent="ShapeAppearance.Material3.Corner.Large">
+        <item name="cornerSize">@dimen/radius_2xl</item>
+    </style>
+    <style name="ShapeAppearance.SBT.ExtraLarge" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+        <item name="cornerSize">@dimen/radius_4xl</item>
+    </style>
+    <style name="ShapeAppearance.SBT.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Buttons (PRD §16.5): pill, near-black primary that inverts in dark mode -->
+    <style name="Widget.SBT.Button" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:textAppearance">@style/TextAppearance.SBT.Button</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="backgroundTint">@color/selector_button_primary_bg</item>
+        <item name="android:textColor">@color/selector_button_primary_text</item>
+        <item name="iconTint">@color/selector_button_primary_text</item>
+    </style>
+    <style name="Widget.SBT.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:textAppearance">@style/TextAppearance.SBT.Button</item>
+        <item name="android:textColor">@color/sbt_text_primary</item>
+        <item name="iconTint">@color/sbt_text_primary</item>
+        <item name="strokeColor">@color/sbt_border</item>
+        <item name="backgroundTint">@color/sbt_surface</item>
+    </style>
+    <style name="Widget.SBT.Button.Soft" parent="Widget.Material3.Button.TonalButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:textAppearance">@style/TextAppearance.SBT.Button</item>
+        <item name="backgroundTint">@color/sbt_surface_secondary</item>
+        <item name="android:textColor">@color/sbt_text_primary</item>
+        <item name="iconTint">@color/sbt_text_primary</item>
+    </style>
+    <style name="Widget.SBT.Button.Danger" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:textAppearance">@style/TextAppearance.SBT.Button</item>
+        <item name="backgroundTint">@color/sbt_danger</item>
+        <item name="android:textColor">@color/sbt_on_status</item>
+        <item name="iconTint">@color/sbt_on_status</item>
+    </style>
+    <style name="Widget.SBT.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:textAppearance">@style/TextAppearance.SBT.Button</item>
+        <item name="android:textColor">@color/sbt_text_primary</item>
+        <item name="iconTint">@color/sbt_text_primary</item>
+    </style>
+
+    <style name="Widget.SBT.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/sbt_surface</item>
+        <item name="strokeColor">@color/sbt_border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+    </style>
+
+    <style name="Widget.SBT.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_lg</item>
+        <item name="boxStrokeColor">@color/selector_input_stroke</item>
+        <item name="hintTextColor">@color/sbt_text_primary</item>
+        <item name="cursorColor">@color/sbt_text_primary</item>
+    </style>
+    <style name="Widget.SBT.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_lg</item>
+        <item name="boxStrokeColor">@color/selector_input_stroke</item>
+        <item name="hintTextColor">@color/sbt_text_primary</item>
+    </style>
+
+    <style name="Widget.SBT.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/sbt_canvas</item>
+        <item name="titleTextAppearance">@style/TextAppearance.SBT.TitleLarge</item>
+        <item name="titleTextColor">@color/sbt_text_primary</item>
+        <item name="navigationIconTint">@color/sbt_text_primary</item>
+    </style>
+
+    <style name="Widget.SBT.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/sbt_surface</item>
+        <item name="backgroundTint">@color/sbt_surface</item>
+        <item name="itemIconTint">@color/selector_nav_item</item>
+        <item name="itemTextColor">@color/selector_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.SBT.BottomNavigation.Indicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+    <style name="Widget.SBT.BottomNavigation.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/sbt_surface_secondary</item>
+    </style>
+
+    <style name="Widget.SBT.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/selector_chip_bg</item>
+        <item name="android:textColor">@color/selector_chip_text</item>
+        <item name="chipStrokeColor">@color/sbt_border</item>
+        <item name="checkedIconTint">@color/sbt_on_primary</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
+    </style>
+
+    <style name="Widget.SBT.ExtendedFab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
+        <item name="backgroundTint">@color/sbt_primary</item>
+        <item name="android:textColor">@color/sbt_on_primary</item>
+        <item name="iconTint">@color/sbt_on_primary</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
+    </style>
+    <style name="Widget.SBT.Fab" parent="Widget.Material3.FloatingActionButton.Surface">
+        <item name="backgroundTint">@color/sbt_surface</item>
+        <item name="tint">@color/sbt_text_primary</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
+    </style>
+    <style name="Widget.SBT.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">@color/sbt_primary</item>
+    </style>
+    <style name="Widget.SBT.LinearProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="indicatorColor">@color/sbt_primary</item>
+        <item name="trackColor">@color/sbt_surface_secondary</item>
+    </style>
+    <style name="Widget.SBT.CircularProgress" parent="Widget.Material3.CircularProgressIndicator">
+        <item name="indicatorColor">@color/sbt_primary</item>
+    </style>
+
+    <style name="ThemeOverlay.SBT.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/sbt_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/sbt_surface</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.SBT.Button.Text</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.SBT.Button.Text</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.SBT.Button.Text</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.SBT.ExtraLarge</item>
+    </style>
+    <style name="ThemeOverlay.SBT.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="colorSurface">@color/sbt_surface</item>
+        <item name="colorSurfaceContainerLow">@color/sbt_surface</item>
+    </style>
+
+    <!-- Typography (PRD §16.3): system sans-serif, respects font scaling (sp) -->
+    <style name="TextAppearance.SBT.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">24sp</item>
+        <item name="lineHeight">28sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/sbt_text_primary</item>
+    </style>
+    <style name="TextAppearance.SBT.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">20sp</item>
+        <item name="lineHeight">26sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="TextAppearance.SBT.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">22sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/sbt_text_primary</item>
+    </style>
+    <style name="TextAppearance.SBT.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">24sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/sbt_text_primary</item>
+    </style>
+    <style name="TextAppearance.SBT.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="lineHeight">20sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/sbt_text_secondary</item>
+    </style>
+    <style name="TextAppearance.SBT.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">12sp</item>
+        <item name="lineHeight">16sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/sbt_text_secondary</item>
+    </style>
+    <style name="TextAppearance.SBT.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SBT.Stat" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">24sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/sbt_text_primary</item>
+    </style>
+</resources>
