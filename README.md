@@ -7,7 +7,7 @@ Native Kotlin Android app for the SBT platform. It shares one Firebase project w
 |---|---|
 | App name | **SBT** |
 | applicationId | `com.schoolbustracker.icc` |
-| Version | 1.0.0 (versionCode 1) |
+| Version | 1.0.1 (versionCode 2) |
 | minSdk / target / compile | 26 / 35 / 35 |
 | Firebase project | `school-bus-tracker-app-sanjay` (RTDB `https://school-bus-tracker-app-sanjay-default-rtdb.firebaseio.com`) |
 | Callables region | `asia-south1` |
@@ -120,6 +120,21 @@ Android apps → package `com.schoolbustracker.icc` + release SHA-1 (and debug S
 for Android (plus the Firebase APIs if you reuse the Firebase key). Without a key the map screens show a clear
 "map isn't configured" state instead of crashing.
 
+**Grey map / "Map tiles didn't load":** the Maps SDK gives no error callback when it can't authorise the key. The map
+initialises but no tiles arrive. Since 1.0.1 every map waits 8 s ("Still loading the map…"), then 20 s. After that
+it shows *Map tiles didn't load* with a Retry button and explains that it's a key or API configuration problem.
+When offline it shows *You're offline* and retries by itself when the connection returns. Logcat tag `SBT-Maps`
+records the masked key, Play services status, connectivity, `onMapReady` and `onMapLoaded` timings, and the timeout
+reason. To fix it in Google Cloud Console for the key's project:
+1. Enable **Maps SDK for Android**.
+2. Link a **billing account**.
+3. Restrict the key to Android apps `com.schoolbustracker.icc` + release SHA-1
+   `7D:7F:83:92:42:A7:43:12:7F:CB:AE:D9:DA:75:67:5E:30:05:2B:BF` (plus your debug SHA-1, and the Play app-signing SHA-1
+   if you use Play App Signing).
+
+The stop picker's place search and address lookup use the on-device `android.location.Geocoder`. They do **not**
+need the Geocoding or Places web APIs, which are not enabled for this key.
+
 ## Build
 
 Requirements: JDK 17, Android SDK 35. The Gradle wrapper (8.11.1) is included.
@@ -148,7 +163,41 @@ backup — losing it means you can't update the app (unless Play App Signing hol
 Verify: `apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk` and
 `jarsigner -verify app/build/outputs/bundle/release/app-release.aab`.
 
-Signed artifacts for 1.0.0 are in `release/1.0.0/`.
+Signed artifacts are in `release/1.0.1/` (current) and `release/1.0.0/`.
+
+## Changelog
+
+### 1.0.1 (versionCode 2)
+- **Maps reliability:** every map screen (Department bus / route / fleet / SOS, Driver active trip, Student home
+  and live map, trip detail) now has loading, slow, timeout and error states, with Retry on the overlay. Retry
+  re-requests tiles on the same map, so markers stay valid, or re-creates the map fragment if the map never
+  started. Offline errors retry by themselves when the connection returns. A clear message explains when the
+  problem is the key or API configuration. All timers and callbacks are tied to the view lifecycle and released
+  in `onDestroyView`. The dark map style is kept. Diagnostics are logged under `SBT-Maps`.
+- **Full-screen stop picker:**
+  - Place search and reverse geocoding use the on-device Geocoder (async API 33+, background thread below 33, and
+    a graceful "not available" or "no results" state).
+  - Two placement modes: *Tap to place* (draggable pin, the camera follows) and *Move map* (centre pin).
+  - A My-location button with the full permission flow: rationale, denial, "don't ask again" → Settings, and a
+    "location services off" prompt.
+  - An expandable Material 3 bottom sheet with the resolved address, the stop name, a "use address as name" chip,
+    coordinates, and Cancel / Confirm.
+  - The stored stop schema is unchanged.
+- **Design:** pill buttons are now 44 dp visible inside a 48 dp touch target (tokens already matched the
+  monochrome system). There is a new segmented-button style. The picker uses theme tokens in light and dark.
+- **Performance** (see `docs/PERFORMANCE.md`):
+  - The route listener no longer re-attaches on every bus update (120 → 2 attachments per 120 updates).
+  - A stationary bus keeps its 30 s heartbeat, so it no longer shows as stale after 2 minutes at a stop.
+  - No duplicate `.info/connected` listener in the tracking service.
+  - ListAdapter / DiffUtil for dashboard tiles and the route editor (4,800 → 12 tile re-binds in 600 ticks).
+  - Detail screens skip unchanged re-inflation.
+  - Marker icons are cached.
+  - Snapshot mapping runs off the main thread.
+  - Background tickers stop when the screen stops.
+- New JVM tests: 47 → 60.
+
+### 1.0.0 (versionCode 1)
+- First release: Department, Driver and Student apps.
 
 ## Testing
 

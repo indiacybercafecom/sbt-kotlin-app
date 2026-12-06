@@ -1,4 +1,52 @@
-# SBT Android — testing record (v1.0.0)
+# SBT Android — testing record
+
+## v1.0.1 (versionCode 2)
+
+Only what was actually run is marked **Executed**. Environment: the same Linux aarch64 container (JDK 17, Gradle 8.11.1,
+AGP 8.7.3, SDK 35 / build-tools 35.0.0). There was still no emulator, device or test Firebase account.
+
+### Executed
+- **JVM unit tests:** `./gradlew :app:testDebugUnitTest` → **60 tests, 0 failures, 0 errors, 0 skipped** (47 from
+  1.0.0 + 13 new):
+
+| New suite | Tests | What it covers |
+|---|---|---|
+| `MapLoadPolicyTest` | 3 | Map failure classification (offline / tiles not authorised / init failed), slow-before-timeout timings, stop-name suggestion from a geocoded address (place name over a house number → street → area → city) |
+| `perf.RouteListenerChurnTest` | 4 | `combineLatestByKey`: route listener attaches 2× instead of 120× for 120 bus updates; per-update p50/p95; never pairs a route with a bus of another route id; inner errors propagate |
+| `perf.StationaryHeartbeatTest` | 2 | Stationary-stop model: max upload gap 305 s → 30 s, stale time 184 s → 0 s; GPS priority / interval / accuracy constants unchanged |
+| `perf.ListDiffTest` | 2 | Real `StatAdapter.DIFF` / route-editor ItemCallback: 4,800 → 12 tile re-binds over 600 ticks; reorder = 1 move + 2 renumbers |
+| `perf.DetailRenderTest` | 2 | `RenderMemo`: bus detail inflations over 60 location ticks 1,020 → 458; memo semantics |
+
+  Numbers and method: `docs/PERFORMANCE.md`.
+- **Lint:** `./gradlew :app:lintDebug` → **0 errors, 45 warnings** on the first complete run (CredentialManagerSignInWithGoogle 1,
+  LabelFor 7, MergeRootFrame 1, ObsoleteSdkInt 2, Overdraw 6, PluralsCandidate 5, SetTextI18n 5, UnusedResources 18).
+  The one new Overdraw (stop picker root background) and the one new unused string (`use_this_location`) were then removed;
+  `NotifyDataSetChanged` (1.0.0) is gone. Two earlier lint attempts were killed by the container (Gradle daemon disappeared
+  under memory pressure from other processes); the third run with `-Xmx2g` completed.
+- **Release build:** `:app:assembleRelease :app:bundleRelease` (R8 + resource shrinking, signed with the release key) →
+  BUILD SUCCESSFUL in 5m 6s (rebuilt after the two lint clean-ups). `release/1.0.1/SBT-v1.0.1-release.apk` is
+  4,751,794 bytes (SHA-256 `8cf22a75eb3521867cc0e09e79ae44b932fdf2a3bd8d3017bee8c4cfced397d3`).
+  `release/1.0.1/SBT-v1.0.1-release.aab` is 7,537,244 bytes (SHA-256
+  `ed0599822f2e0014e757bd999c493602b1c4691707e6542e83e1b24bfaf39f60`).
+- **APK checks:**
+  - `aapt2 dump badging`: package `com.schoolbustracker.icc`, versionCode 2, versionName 1.0.1, label `SBT`, minSdk 26,
+    targetSdk 35.
+  - `apksigner verify --print-certs`: **Verifies** (v2), signer `CN=SBT, O=India Cyber Cafe, C=IN`, SHA-1
+    `7d7f839242a743127fcbaed9da75675e30052bbf`. This is the same key as 1.0.0, so the app updates in place.
+- **AAB check:** `jarsigner -verify` → **jar verified**, `CN=SBT, O=India Cyber Cafe, C=IN`.
+- **R8 mapping:** `StopPickerFragment` (named in the nav graph) and `SupportMapFragment` keep their class names.
+
+### Not executed in 1.0.1 (needs a device and a working Maps key)
+| Area | How to verify |
+|---|---|
+| Map states on device | With the current key (Maps SDK not enabled / no billing): open any map → "Loading map…" → "Still loading the map…" at 8 s → "Map tiles didn't load" with Retry at 20 s; logcat `SBT-Maps` shows `onMapReady` and the timeout. In airplane mode: "You're offline", and it reloads when you reconnect. After enabling Maps SDK + billing: the overlay disappears on `onMapLoaded`. Rotate and leave the screen while loading: no crash, no late callbacks. |
+| Stop picker | Route → Add stop: search a place (results list, one result jumps directly), "no results", and a device without a Geocoder; Tap-to-place (tap moves pin + camera; long-press drags the pin); Move-map (centre pin, address refreshes when the camera stops); My location: first ask → rationale → deny → "Don't ask again" → Settings snackbar; location services off → "Turn on"; sheet collapse / expand; empty name → sheet expands with an error; Confirm writes name / latitude / longitude / order exactly as before (check the website). Light and dark theme. |
+| Stationary heartbeat | Drive test: stop for 3+ minutes → the department and student maps keep "Live", and `bus_locations.last_update` advances about every 30 s. |
+| Everything listed for 1.0.0 below | Same as before. |
+
+---
+
+## v1.0.0 (versionCode 1)
 
 Only what was actually run is marked **Executed**. Everything else is listed honestly as **Not executed** with the
 reason; nothing below is claimed to have passed unless it ran.
