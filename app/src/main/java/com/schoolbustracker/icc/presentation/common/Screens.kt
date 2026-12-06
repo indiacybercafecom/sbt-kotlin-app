@@ -26,6 +26,7 @@ import com.schoolbustracker.icc.databinding.FragmentListBinding
 import com.schoolbustracker.icc.databinding.ItemFieldBinding
 import com.schoolbustracker.icc.di.AppContainer
 import com.schoolbustracker.icc.domain.models.AccessState
+import com.schoolbustracker.icc.utils.RenderMemo
 import com.schoolbustracker.icc.utils.ErrorMessages
 import com.schoolbustracker.icc.utils.UiState
 import kotlinx.coroutines.channels.Channel
@@ -175,13 +176,24 @@ class DetailScreen(val b: FragmentDetailBinding, onRowClick: (Row) -> Unit = {})
         }
     }
 
+    private val fieldsMemo = RenderMemo()
+    private val actionsMemo = RenderMemo()
+
+    /** Re-inflates the field rows only when a label or value actually changed (live screens re-render every tick). */
     fun fields(items: List<Pair<String, String?>>) {
+        if (!fieldsMemo.changed(items)) return
         b.fields.removeAllViews()
         items.forEach { (label, value) -> addField(b.fields, label, value) }
         b.fieldsCard.isVisible = items.isNotEmpty()
     }
 
-    fun actions(build: ActionsBuilder.() -> Unit) {
+    /**
+     * Rebuilds the action buttons. With a [key] (everything the buttons and their click handlers depend on) the
+     * rebuild is skipped while the key is unchanged; without one it always rebuilds (previous behaviour).
+     */
+    fun actions(key: Any? = null, build: ActionsBuilder.() -> Unit) {
+        if (key != null && !actionsMemo.changed(key)) return
+        if (key == null) actionsMemo.reset()
         b.actions.removeAllViews()
         ActionsBuilder(b.actions).build()
     }

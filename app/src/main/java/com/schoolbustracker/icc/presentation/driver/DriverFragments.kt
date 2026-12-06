@@ -56,6 +56,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.Lifecycle
 
 // ------------------------------------------------------------------------------------------- permission + start flow
 
@@ -318,8 +320,11 @@ class ActiveTripFragment : Fragment() {
             redraw()
         }
         // Elapsed time ticks once a minute; no polling of location.
+        // Only while visible (STARTED): the ticker used to keep running in the background.
         viewLifecycleOwner.lifecycleScope.launch {
-            while (isActive) { delay(30_000); vm.session.value?.let { updateStats(it.startedAt, maxOf(vm.tracking.value.distanceMeters, it.distanceMeters)) } }
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (isActive) { delay(30_000); vm.session.value?.let { updateStats(it.startedAt, maxOf(vm.tracking.value.distanceMeters, it.distanceMeters)) } }
+            }
         }
         if (savedInstanceState == null && arguments?.getBoolean(DeepLink.EXTRA_CONFIRM_END_TRIP) == true) b.root.post { if (_b != null) confirmEnd() }
     }

@@ -39,6 +39,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import com.schoolbustracker.icc.utils.combineLatestByKey
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
@@ -81,11 +82,9 @@ class DriverViewModel(c: AppContainer) : ActionViewModel(c) {
             c.fleetRepository.observeBuses(inst)
                 .map { list -> list.firstOrNull { it.id == p.assignedBusId } ?: list.firstOrNull { it.driverId == p.uid } }
                 .distinctUntilChanged()
-                .flatMapLatest { bus ->
-                    val rid = bus?.routeId
-                    if (rid == null) flowOf(DriverAssignment(p, g.institution.name, bus, null))
-                    else c.fleetRepository.observeRoute(rid).map { DriverAssignment(p, g.institution.name, bus, it) }
-                }
+                // Route listener re-attaches only when the bus's route id changes, not on every bus update.
+                .combineLatestByKey({ it?.routeId }) { rid -> if (rid == null) flowOf(null) else c.fleetRepository.observeRoute(rid) }
+                .map { (bus, route) -> DriverAssignment(p, g.institution.name, bus, route) }
                 .onEach { saveCache(it) }
                 .map<DriverAssignment, UiState<DriverAssignment>> { UiState.Success(it) }
                 .catch { e -> emit(loadCache(p, g.institution.name)?.let { UiState.Success(it) } ?: UiState.Error(e)) }

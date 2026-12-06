@@ -10,6 +10,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -61,6 +63,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import com.schoolbustracker.icc.utils.combineLatestByKey
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
@@ -93,11 +96,10 @@ class StudentViewModel(private val c: AppContainer) : ViewModel() {
             val p = g.profile
             val busId = p.assignedBusId
             val source = if (busId == null) flowOf(StudentView(p, g.institution.name, null, null)) else
-                c.fleetRepository.observeBus(busId).flatMapLatest { bus ->
-                    val rid = p.assignedRouteId ?: bus?.routeId
-                    if (rid == null) flowOf(StudentView(p, g.institution.name, bus, null))
-                    else c.fleetRepository.observeRoute(rid).map { StudentView(p, g.institution.name, bus, it) }
-                }
+                c.fleetRepository.observeBus(busId)
+                    // Route listener re-attaches only when the route id changes, not on every bus-document update.
+                    .combineLatestByKey({ bus -> p.assignedRouteId ?: bus?.routeId }) { rid -> if (rid == null) flowOf(null) else c.fleetRepository.observeRoute(rid) }
+                    .map { (bus, route) -> StudentView(p, g.institution.name, bus, route) }
             source.onEach { saveCache(it) }
                 .map<StudentView, UiState<StudentView>> { UiState.Success(it) }
                 .catch { e -> emit(loadCache(p, g.institution.name)?.let { UiState.Success(it) } ?: UiState.Error(e)) }
@@ -193,8 +195,10 @@ class StudentHomeFragment : Fragment() {
             }
         }
         viewLifecycleOwner.lifecycleScope.launch {
-            // Re-evaluate freshness ("2 min ago", stale) without new data arriving.
-            while (isActive) { delay(30_000); val v = vm.view.value.dataOrNull; if (v != null && _b != null && vm.view.value is UiState.Success && v.profile.assignedBusId != null) render(screen, v, vm.location.value, vm.activeTrip.value) }
+            // Re-evaluate freshness ("2 min ago", stale) without new data arriving — only while visible.
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (isActive) { delay(30_000); val v = vm.view.value.dataOrNull; if (v != null && _b != null && vm.view.value is UiState.Success && v.profile.assignedBusId != null) render(screen, v, vm.location.value, vm.activeTrip.value) }
+            }
         }
     }
 
@@ -217,7 +221,7 @@ class StudentHomeFragment : Fragment() {
                 if (v.fromCache) getString(R.string.label_last_sync) to getString(R.string.saved_data_note, Formatters.dateTime(ctx, v.cachedAt)) else null,
             ),
         )
-        s.actions {
+        s.actions(key = listOf(v.bus?.driverPhone, v.bus?.driverName)) {
             button(getString(R.string.open_live_map), ActionsBuilder.Style.PRIMARY, R.drawable.ic_map) { findNavController().navigate(R.id.student_live) }
             v.bus?.driverPhone?.let { p -> button(getString(R.string.call) + " · " + (v.bus.driverName ?: getString(R.string.label_driver)), icon = R.drawable.ic_phone) { dial(p) } }
         }
@@ -269,7 +273,9 @@ class LiveBusFragment : Fragment() {
         }
         b.recenter.setOnClickListener { follow = true; redraw(fit = true) }
         collectWhileStarted(combine(vm.view, vm.location, vm.activeTrip, vm.livePath) { v, l, t, p -> listOf(v, l, t, p) }) { redraw() }
-        viewLifecycleOwner.lifecycleScope.launch { while (isActive) { delay(30_000); if (_b != null) renderPanel() } }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { while (isActive) { delay(30_000); if (_b != null) renderPanel() } }
+        }
     }
 
     private fun redraw(fit: Boolean = false) {

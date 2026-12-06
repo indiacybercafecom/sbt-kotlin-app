@@ -45,7 +45,13 @@ class LocationFilter(
         /** Re-send an unchanged position at most this often so viewers know the bus is still live. */
         const val HEARTBEAT_MS = 30_000L
         const val UPDATE_INTERVAL_MS = 5_000L
-        const val MIN_UPDATE_DISTANCE_M = 10f
+        /**
+         * Distance gate handed to the Fused Location Provider. 0 = deliver every 5 s fix; [LocationFilter] then
+         * drops < [MIN_DISTANCE_M] moves itself. (1.0.0 used 10 m here, which made the provider withhold fixes while the
+         * bus stood still, so the 30 s heartbeat never ran and a bus waiting > 2 min at a stop showed as stale.)
+         * GPS priority and interval are unchanged (PRIORITY_HIGH_ACCURACY, 5 s).
+         */
+        const val MIN_UPDATE_DISTANCE_M = 0f
     }
 }
 

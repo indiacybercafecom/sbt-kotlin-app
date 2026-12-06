@@ -10,7 +10,9 @@ import com.schoolbustracker.icc.domain.models.Trip
 import com.schoolbustracker.icc.domain.models.TripStatus
 import com.schoolbustracker.icc.domain.repositories.NewTrip
 import com.schoolbustracker.icc.domain.repositories.TripRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
@@ -26,14 +28,17 @@ class TripRepositoryImpl(private val db: FirebaseFirestore) : TripRepository {
     override fun observeTripsByStatus(institutionId: String, status: TripStatus): Flow<List<Trip>> =
         trips.whereEqualTo("institution_id", institutionId).whereEqualTo("status", status.stored).limit(300).snapshots()
             .map { s -> sorted(s.documents.map { it.toTrip() }) }
+            .flowOn(Dispatchers.Default)
 
     override fun observeTripsForBus(institutionId: String, busId: String): Flow<List<Trip>> =
         trips.whereEqualTo("institution_id", institutionId).whereEqualTo("bus_id", busId).limit(200).snapshots()
             .map { s -> sorted(s.documents.map { it.toTrip() }) }
+            .flowOn(Dispatchers.Default)
 
     override fun observeTripsForDriver(institutionId: String, driverId: String): Flow<List<Trip>> =
         trips.whereEqualTo("institution_id", institutionId).whereEqualTo("driver_id", driverId).limit(200).snapshots()
             .map { s -> sorted(s.documents.map { it.toTrip() }) }
+            .flowOn(Dispatchers.Default)
 
     override fun observeActiveTripForBus(institutionId: String, busId: String): Flow<Trip?> =
         trips.whereEqualTo("institution_id", institutionId).whereEqualTo("bus_id", busId).whereEqualTo("status", "active").snapshots()

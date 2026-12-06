@@ -12,7 +12,9 @@ import com.schoolbustracker.icc.domain.models.BusRoute
 import com.schoolbustracker.icc.domain.models.StudentAssignment
 import com.schoolbustracker.icc.domain.models.UserProfile
 import com.schoolbustracker.icc.domain.repositories.MemberRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
@@ -26,10 +28,12 @@ class MemberRepositoryImpl(
     override fun observeMembers(institutionId: String, role: String): Flow<List<UserProfile>> =
         users.whereEqualTo("institution_id", institutionId).whereEqualTo("role", role).snapshots()
             .map { s -> s.documents.map { it.toUserProfile() }.sortedBy { it.displayName.lowercase() } }
+            .flowOn(Dispatchers.Default)
 
     override fun observeAllMembers(institutionId: String): Flow<List<UserProfile>> =
         users.whereEqualTo("institution_id", institutionId).snapshots()
             .map { s -> s.documents.map { it.toUserProfile() } }
+            .flowOn(Dispatchers.Default)
 
     override fun observeMember(uid: String): Flow<UserProfile?> =
         users.document(uid).snapshots().map { if (it.exists()) it.toUserProfile() else null }
@@ -42,6 +46,7 @@ class MemberRepositoryImpl(
                     .filter { (it.approvalStatus ?: "pending") == "pending" }
                     .sortedByDescending { it.createdAt ?: 0L }
             }
+            .flowOn(Dispatchers.Default)
 
     override fun observeAssignment(studentUid: String): Flow<StudentAssignment?> =
         assignments.document(studentUid).snapshots().map { if (it.exists()) it.toAssignment() else null }

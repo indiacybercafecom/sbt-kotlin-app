@@ -9,6 +9,8 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.schoolbustracker.icc.R
 import com.schoolbustracker.icc.databinding.FragmentDashboardBinding
@@ -26,20 +28,31 @@ import kotlinx.coroutines.flow.combine
 
 data class Stat(val label: String, val value: String, val dest: Int)
 
-class StatAdapter(private val onClick: (Stat) -> Unit) : RecyclerView.Adapter<StatAdapter.VH>() {
-    var items: List<Stat> = emptyList()
-        set(v) { field = v; notifyDataSetChanged() }
+/**
+ * Dashboard tiles. A ListAdapter: the dashboard re-renders on every live location tick (every ~5 s per moving bus),
+ * and only tiles whose value changed are re-bound (it used to notifyDataSetChanged() all eight).
+ */
+class StatAdapter(private val onClick: (Stat) -> Unit) : ListAdapter<Stat, StatAdapter.VH>(DIFF) {
+    var items: List<Stat>
+        get() = currentList
+        set(v) { submitList(v) }
 
     class VH(val b: ItemStatBinding) : RecyclerView.ViewHolder(b.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = VH(ItemStatBinding.inflate(LayoutInflater.from(parent.context), parent, false))
-    override fun getItemCount() = items.size
     override fun onBindViewHolder(h: VH, position: Int) {
-        val s = items[position]
+        val s = getItem(position)
         h.b.statValue.text = s.value
         h.b.statLabel.text = s.label
         h.b.root.contentDescription = "${s.label}: ${s.value}"
         h.b.root.setOnClickListener { onClick(s) }
+    }
+
+    companion object {
+        val DIFF = object : DiffUtil.ItemCallback<Stat>() {
+            override fun areItemsTheSame(a: Stat, b: Stat) = a.dest == b.dest
+            override fun areContentsTheSame(a: Stat, b: Stat) = a == b
+        }
     }
 }
 

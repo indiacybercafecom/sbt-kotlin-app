@@ -35,6 +35,7 @@ import com.schoolbustracker.icc.notifications.DeepLink
 import com.schoolbustracker.icc.notifications.NotificationChannels
 import com.schoolbustracker.icc.presentation.driver.DriverActivity
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
@@ -53,6 +54,7 @@ class LocationTrackingService : LifecycleService() {
     private var lastPath: GpsFix? = null
     private var lastTripTouch = 0L
     private var distance = 0.0
+    private var connectedJob: Job? = null
 
     private val callback = object : LocationCallback() {
         override fun onLocationResult(result: LocationResult) { result.locations.forEach(::handle) }
@@ -111,7 +113,9 @@ class LocationTrackingService : LifecycleService() {
             stopTracking(); return
         }
         val remote = appContainer.trackingRemote
-        lifecycleScope.launch {
+        // One `.info/connected` listener per running trip: a repeated start used to add another one each time.
+        connectedJob?.cancel()
+        connectedJob = lifecycleScope.launch {
             appContainer.liveRepository.observeConnected().collect { connected ->
                 if (connected) session?.let { cur -> remote.markOnTrip(cur) } // re-arm onDisconnect after reconnect
                 TrackingState.update {
@@ -177,6 +181,7 @@ class LocationTrackingService : LifecycleService() {
     private fun stopTracking() {
         if (updatesActive) fused.removeLocationUpdates(callback)
         updatesActive = false
+        connectedJob?.cancel(); connectedJob = null
         session = null
         TrackingState.update { it.copy(running = false, status = UploadStatus.STOPPED) }
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -186,6 +191,7 @@ class LocationTrackingService : LifecycleService() {
     override fun onDestroy() {
         if (updatesActive) fused.removeLocationUpdates(callback)
         updatesActive = false
+        connectedJob?.cancel(); connectedJob = null
         TrackingState.update { it.copy(running = false) }
         super.onDestroy()
     }

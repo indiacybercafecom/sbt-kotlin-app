@@ -11,7 +11,9 @@ import com.schoolbustracker.icc.domain.models.Stop
 import com.schoolbustracker.icc.domain.models.UserProfile
 import com.schoolbustracker.icc.domain.repositories.BusInput
 import com.schoolbustracker.icc.domain.repositories.FleetRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
@@ -23,6 +25,7 @@ class FleetRepositoryImpl(private val db: FirebaseFirestore) : FleetRepository {
     override fun observeBuses(institutionId: String): Flow<List<Bus>> =
         buses.whereEqualTo("institution_id", institutionId).snapshots()
             .map { s -> s.documents.map { it.toBus() }.sortedBy { it.label.lowercase() } }
+            .flowOn(Dispatchers.Default)
 
     override fun observeBus(busId: String): Flow<Bus?> =
         buses.document(busId).snapshots().map { if (it.exists()) it.toBus() else null }
