@@ -13,5 +13,7 @@
     <dimen name="space_xl">24dp</dimen>
     <dimen name="space_2xl">32dp</dimen>
     <dimen name="touch_target">48dp</dimen>
+    <!-- 48dp touch target − 2×2dp inset = 44dp visible pill (design token control-2xl). -->
+    <dimen name="button_inset">2dp</dimen>
     <dimen name="screen_padding">16dp</dimen>
 </resources>

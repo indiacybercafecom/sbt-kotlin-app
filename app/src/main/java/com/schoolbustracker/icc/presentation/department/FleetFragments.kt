@@ -1,29 +1,23 @@
 package com.schoolbustracker.icc.presentation.department
 
 import com.schoolbustracker.icc.presentation.common.screenTitle
-import android.Manifest
-import android.annotation.SuppressLint
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.ViewModel
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.LatLng
@@ -35,7 +29,6 @@ import com.schoolbustracker.icc.databinding.FragmentBusEditBinding
 import com.schoolbustracker.icc.databinding.FragmentDetailBinding
 import com.schoolbustracker.icc.databinding.FragmentListBinding
 import com.schoolbustracker.icc.databinding.FragmentRouteEditBinding
-import com.schoolbustracker.icc.databinding.FragmentStopPickerBinding
 import com.schoolbustracker.icc.databinding.ItemStopEditBinding
 import com.schoolbustracker.icc.di.AppContainer
 import com.schoolbustracker.icc.domain.logic.Freshness
@@ -91,6 +84,11 @@ class FleetActionsViewModel(c: AppContainer) : ActionViewModel(c) {
     fun saveRoute(routeId: String?, name: String, status: String, stops: List<Stop>) =
         action(R.string.route_saved, finish = true) { c.fleetRepository.saveRoute(inst, routeId, name, status, stops) }
     fun deleteRoute(route: BusRoute) = action(R.string.route_deleted, finish = true) { c.fleetRepository.deleteRoute(route) }
+}
+
+private val STOP_DIFF = object : DiffUtil.ItemCallback<RouteEditFragment.StopItem>() {
+    override fun areItemsTheSame(a: RouteEditFragment.StopItem, b: RouteEditFragment.StopItem) = a.stop == b.stop
+    override fun areContentsTheSame(a: RouteEditFragment.StopItem, b: RouteEditFragment.StopItem) = a == b
 }
 
 private fun Fragment.statusText(s: String) = getString(
@@ -195,7 +193,7 @@ class BusDetailFragment : Fragment() {
                     ?.let { getString(R.string.speed_x, String.format(Locale.getDefault(), "%.0f", it)) },
             ),
         )
-        s.actions {
+        s.actions(key = listOf(bus, all, drivers, routes, trip, busy)) {
             button(getString(R.string.edit_bus), ActionsBuilder.Style.PRIMARY, R.drawable.ic_edit, enabled = !busy) { findNavController().navigate(R.id.bus_edit, bundleOf(ARG_BUS_ID to bus.id)) }
             button(getString(R.string.assign_driver), icon = R.drawable.ic_person, enabled = !busy) { chooseDriver(bus, all, drivers) }
             button(getString(R.string.assign_route), icon = R.drawable.ic_route, enabled = !busy) { chooseRoute(bus, routes) }
@@ -519,29 +517,30 @@ class RouteEditFragment : Fragment() {
         actions.saveRoute(routeId, name, st.status, st.stops.mapIndexed { i, s -> s.copy(order = i) })
     }
 
-    inner class StopsAdapter : RecyclerView.Adapter<StopsAdapter.VH>() {
-        private var items: List<Stop> = emptyList()
-        @SuppressLint("NotifyDataSetChanged")
-        fun submit(list: List<Stop>) { items = list; notifyDataSetChanged() }
+    /** Positioned stop row: identity is the stop itself, content includes its number (re-numbered on moves). */
+    data class StopItem(val position: Int, val stop: Stop)
+
+    inner class StopsAdapter : ListAdapter<StopItem, StopsAdapter.VH>(STOP_DIFF) {
+        fun submit(list: List<Stop>) = submitList(list.mapIndexed { i, s -> StopItem(i, s) })
 
         inner class VH(val v: ItemStopEditBinding) : RecyclerView.ViewHolder(v.root)
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = VH(ItemStopEditBinding.inflate(LayoutInflater.from(parent.context), parent, false))
-        override fun getItemCount() = items.size
         override fun onBindViewHolder(h: VH, position: Int) {
-            val s = items[position]
-            h.v.stopName.text = "${position + 1}. ${s.name}"
+            val (index, s) = getItem(position)
+            h.v.stopName.text = getString(R.string.stop_numbered, index + 1, s.name)
             h.v.stopCoords.text = String.format(Locale.US, "%.5f, %.5f", s.latitude, s.longitude)
             h.v.stopDrag.visibility = View.INVISIBLE
-            h.v.stopUp.isEnabled = position > 0
-            h.v.stopUp.alpha = if (position > 0) 1f else 0.3f
+            h.v.stopUp.isEnabled = index > 0
+            h.v.stopUp.alpha = if (index > 0) 1f else 0.3f
             h.v.stopUp.setOnClickListener {
                 val p = h.bindingAdapterPosition
-                if (p > 0) { java.util.Collections.swap(st.stops, p, p - 1); st.dirty = true; refresh() }
+                if (p > 0 && p < st.stops.size) { java.util.Collections.swap(st.stops, p, p - 1); st.dirty = true; refresh() }
             }
-            h.v.stopEdit.setOnClickListener { openPicker(h.bindingAdapterPosition) }
+            h.v.stopEdit.setOnClickListener { h.bindingAdapterPosition.takeIf { it != RecyclerView.NO_POSITION }?.let(::openPicker) }
             h.v.stopDelete.setOnClickListener {
                 val p = h.bindingAdapterPosition
+                if (p !in st.stops.indices) return@setOnClickListener
                 requireContext().confirm(getString(R.string.delete_stop), st.stops[p].name, getString(R.string.delete), true) {
                     if (p in st.stops.indices) { st.stops.removeAt(p); st.dirty = true; refresh() }
                 }
@@ -551,74 +550,3 @@ class RouteEditFragment : Fragment() {
 
     override fun onDestroyView() { super.onDestroyView(); _b = null }
 }
-
-/** Map-based stop picker: tap to place, optional "my location", name field; returns via fragment result. */
-class StopPickerFragment : Fragment() {
-    private var _b: FragmentStopPickerBinding? = null
-    private val b get() = _b!!
-    private var map: GoogleMap? = null
-    private var marker: Marker? = null
-    private var point: LatLng? = null
-
-    private val locationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) goToMyLocation() }
-
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        _b = FragmentStopPickerBinding.inflate(inflater, container, false); return b.root
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val args = requireArguments()
-        screenTitle(getString(if (args.getInt("index", -1) >= 0) R.string.edit_stop else R.string.add_stop))
-        if (savedInstanceState == null) b.name.setText(args.getString("name").orEmpty())
-        if (args.getBoolean("hasPoint")) point = LatLng(args.getDouble("lat"), args.getDouble("lng"))
-        savedInstanceState?.let { if (it.containsKey("plat")) point = LatLng(it.getDouble("plat"), it.getDouble("plng")) }
-        b.name.doAfterTextChanged { b.nameLayout.error = null }
-        MapSupport.attach(this, b.map) { m ->
-            map = m
-            val start = point ?: if (args.getBoolean("hasRef")) LatLng(args.getDouble("lat"), args.getDouble("lng")) else null
-            if (start != null) m.moveCamera(CameraUpdateFactory.newLatLngZoom(start, 15f))
-            point?.let(::place)
-            m.setOnMapClickListener { place(it) }
-            if (start == null) goToMyLocation()
-        }
-        b.myLocation.setOnClickListener {
-            if (hasLocation()) goToMyLocation() else locationPermission.launch(Manifest.permission.ACCESS_FINE_LOCATION)
-        }
-        b.done.setOnClickListener {
-            val name = b.name.text?.toString().orEmpty().trim()
-            val p = point
-            if (name.isEmpty()) { b.nameLayout.error = getString(R.string.error_stop_name); return@setOnClickListener }
-            if (p == null || !GeoMath.isValid(p.latitude, p.longitude)) { snack(R.string.error_stop_location); return@setOnClickListener }
-            setFragmentResult(RESULT, bundleOf("index" to args.getInt("index", -1), "name" to name, "lat" to p.latitude, "lng" to p.longitude))
-            findNavController().navigateUp()
-        }
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        point?.let { outState.putDouble("plat", it.latitude); outState.putDouble("plng", it.longitude) }
-    }
-
-    private fun place(p: LatLng) {
-        point = p
-        val m = map ?: return
-        val mk = marker
-        if (mk == null) marker = m.addMarker(MarkerOptions().position(p).icon(MapSupport.stopIcon(requireContext(), true))) else mk.position = p
-        b.coords.text = String.format(Locale.US, "%.6f, %.6f", p.latitude, p.longitude)
-    }
-
-    private fun hasLocation() = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
-        ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-
-    @SuppressLint("MissingPermission")
-    private fun goToMyLocation() {
-        if (!hasLocation()) return
-        LocationServices.getFusedLocationProviderClient(requireContext()).getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null)
-            .addOnSuccessListener { loc -> if (loc != null && _b != null) map?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(loc.latitude, loc.longitude), 16f)) }
-    }
-
-    override fun onDestroyView() { map = null; marker = null; super.onDestroyView(); _b = null }
-
-    companion object { const val RESULT = "stop_picker_result" }
-}
-

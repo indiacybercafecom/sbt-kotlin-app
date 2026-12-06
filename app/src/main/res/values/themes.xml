@@ -100,6 +100,8 @@
     <style name="Widget.SBT.Button" parent="Widget.Material3.Button">
         <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
         <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:insetTop">@dimen/button_inset</item>
+        <item name="android:insetBottom">@dimen/button_inset</item>
         <item name="android:textAppearance">@style/TextAppearance.SBT.Button</item>
         <item name="android:paddingStart">20dp</item>
         <item name="android:paddingEnd">20dp</item>
@@ -110,6 +112,8 @@
     <style name="Widget.SBT.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
         <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
         <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:insetTop">@dimen/button_inset</item>
+        <item name="android:insetBottom">@dimen/button_inset</item>
         <item name="android:textAppearance">@style/TextAppearance.SBT.Button</item>
         <item name="android:textColor">@color/sbt_text_primary</item>
         <item name="iconTint">@color/sbt_text_primary</item>
@@ -119,6 +123,8 @@
     <style name="Widget.SBT.Button.Soft" parent="Widget.Material3.Button.TonalButton">
         <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
         <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:insetTop">@dimen/button_inset</item>
+        <item name="android:insetBottom">@dimen/button_inset</item>
         <item name="android:textAppearance">@style/TextAppearance.SBT.Button</item>
         <item name="backgroundTint">@color/sbt_surface_secondary</item>
         <item name="android:textColor">@color/sbt_text_primary</item>
@@ -127,10 +133,25 @@
     <style name="Widget.SBT.Button.Danger" parent="Widget.Material3.Button">
         <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
         <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:insetTop">@dimen/button_inset</item>
+        <item name="android:insetBottom">@dimen/button_inset</item>
         <item name="android:textAppearance">@style/TextAppearance.SBT.Button</item>
         <item name="backgroundTint">@color/sbt_danger</item>
         <item name="android:textColor">@color/sbt_on_status</item>
         <item name="iconTint">@color/sbt_on_status</item>
+    </style>
+    <!-- Segmented choice (MaterialButtonToggleGroup): checked = filled ink, unchecked = surface. -->
+    <style name="Widget.SBT.Button.Segment" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.SBT.Pill</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:insetTop">@dimen/button_inset</item>
+        <item name="android:insetBottom">@dimen/button_inset</item>
+        <item name="android:textAppearance">@style/TextAppearance.SBT.Button</item>
+        <item name="backgroundTint">@color/selector_chip_bg</item>
+        <item name="android:textColor">@color/selector_chip_text</item>
+        <item name="strokeColor">@color/sbt_border</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
     </style>
     <style name="Widget.SBT.Button.Text" parent="Widget.Material3.Button.TextButton">
         <item name="android:minHeight">@dimen/touch_target</item>

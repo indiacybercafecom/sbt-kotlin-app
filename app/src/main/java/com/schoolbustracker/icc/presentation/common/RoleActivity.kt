@@ -110,6 +110,9 @@ abstract class RoleActivity : AppCompatActivity() {
 
     fun setScreenTitle(text: CharSequence) { if (::binding.isInitialized) binding.toolbar.title = text }
 
+    /** Full-screen destinations (the stop picker) hide the toolbar while they are shown. */
+    fun setToolbarVisible(visible: Boolean) { if (::binding.isInitialized) binding.toolbar.isVisible = visible }
+
     /** Navigates to [dest] unless it is already showing. */
     fun open(dest: Int, args: Bundle? = null) {
         if (nav.currentDestination?.id == dest && args == null) return
