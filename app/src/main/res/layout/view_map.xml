@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -10,14 +11,17 @@
         android:layout_height="match_parent"
         android:contentDescription="@string/map_content_description" />
 
+    <!-- Loading / slow / error overlay. Clickable so touches don't reach a grey, unauthorised map underneath. -->
     <LinearLayout
         android:id="@+id/map_overlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/sbt_surface_secondary"
+        android:clickable="true"
+        android:focusable="false"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="@dimen/space_xl">
+        android:padding="@dimen/space_lg">
 
         <com.google.android.material.progressindicator.CircularProgressIndicator
             android:id="@+id/map_progress"
@@ -30,7 +34,28 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
+            android:accessibilityLiveRegion="polite"
             android:gravity="center"
-            android:textAppearance="@style/TextAppearance.SBT.BodyMedium" />
+            android:textAppearance="@style/TextAppearance.SBT.Title" />
+
+        <TextView
+            android:id="@+id/map_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:gravity="center"
+            android:maxWidth="420dp"
+            android:textAppearance="@style/TextAppearance.SBT.Caption"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/map_retry"
+            style="@style/Widget.SBT.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:text="@string/retry"
+            android:visibility="gone"
+            app:icon="@drawable/ic_refresh" />
     </LinearLayout>
 </FrameLayout>
